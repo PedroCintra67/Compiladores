@@ -1,0 +1,1 @@
+a & a "ABA" = ^ c & c 'CATE' = ^ resultado & a @ c @ == if_true_3 ? a @ c @ < if_true_1 ? resultado "Deu ruim!" = ^ if_fim_2 # if_true_1 resultado "a vem antes de c: " = ^ resultado resultado @ a @ '<' + c @ + + = ^ if_fim_2 if_fim_4 # if_true_3 resultado "Ta' errado!" = ^ if_fim_4 . 
