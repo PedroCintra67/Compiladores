@@ -1,0 +1,4336 @@
+Terminals unused in grammar
+
+    PRINT
+    AND
+    OR
+    MENOS_IGUAL
+    UMINUS
+
+
+State 0 conflicts: 21 shift/reduce
+State 14 conflicts: 1 shift/reduce
+State 21 conflicts: 2 shift/reduce, 1 reduce/reduce
+State 27 conflicts: 2 shift/reduce
+State 37 conflicts: 2 shift/reduce, 16 reduce/reduce
+State 38 conflicts: 18 reduce/reduce
+State 47 conflicts: 2 shift/reduce, 16 reduce/reduce
+State 48 conflicts: 18 reduce/reduce
+State 54 conflicts: 1 shift/reduce, 1 reduce/reduce
+State 57 conflicts: 21 shift/reduce
+State 75 conflicts: 1 shift/reduce
+State 136 conflicts: 1 reduce/reduce
+State 156 conflicts: 21 shift/reduce
+State 176 conflicts: 21 shift/reduce
+State 182 conflicts: 21 shift/reduce
+
+
+Grammar
+
+    0 $accept: S $end
+
+    1 S: CMDs
+
+    2 CMDs: CMDs CMD
+    3     | ε
+    4     | CMD
+
+    5 CMD: IF '(' E ')' CMD
+    6    | IF '(' E ')' CMD ELSE CMD
+    7    | WHILE '(' E ')' CMD
+    8    | FOR '(' for_init ';' E_optional ';' E_optional ')' CMD
+    9    | '{' '}'
+   10    | declaration_statement
+   11    | expression_statement
+   12    | ASM ';'
+   13    | ';'
+
+   14 $@1: ε
+
+   15 CMD: '{' $@1 CMDs '}'
+   16    | RETURN E ';'
+   17    | RETURN ';'
+
+   18 $@2: ε
+
+   19 CMD: FUNCTION ID '(' PARAMS_OPT ')' $@2 '{' CMDs '}'
+
+   20 expression_statement: E ';'
+
+   21 $@3: ε
+
+   22 declaration_statement: LET $@3 var_list ';'
+
+   23 $@4: ε
+
+   24 declaration_statement: CONST $@4 var_list ';'
+
+   25 $@5: ε
+
+   26 declaration_statement: VAR $@5 var_list ';'
+
+   27 for_init: LET var_list
+   28         | E_optional
+
+   29 E_optional: E
+   30           | ε
+
+   31 PARAMS_OPT: PARAMS_LIST
+   32           | PARAMS_LIST ','
+   33           | ε
+
+   34 PARAMS_LIST: PARAMS_LIST ',' ID
+   35            | PARAMS_LIST ',' ID '=' E
+   36            | ID
+   37            | ID '=' E
+
+   38 ARGS_OPT: ARGS_LIST
+   39         | ARGS_LIST ','
+   40         | E
+
+   41 ARGS_LIST: ARGS_LIST ',' E
+   42          | E
+
+   43 var_list: var_decl ',' var_list
+   44         | var_decl
+
+   45 var_decl: ID
+   46         | ID '=' E
+
+   47 LVALUE: ID
+
+   48 LVALUEPROP: LVALUE '[' E ']'
+   49           | LVALUE '.' ID
+   50           | E '[' E ']'
+   51           | E '.' ID
+
+   52 E: LVALUE
+   53  | LVALUEPROP
+   54  | E '=' E
+   55  | LVALUE MAIS_IGUAL E
+   56  | LVALUEPROP MAIS_IGUAL E
+   57  | MAIS_MAIS LVALUE
+   58  | MENOS_MENOS LVALUE
+   59  | MAIS_MAIS LVALUEPROP
+   60  | MENOS_MENOS LVALUEPROP
+   61  | LVALUE MAIS_MAIS
+   62  | LVALUE MENOS_MENOS
+   63  | LVALUEPROP MAIS_MAIS
+   64  | LVALUEPROP MENOS_MENOS
+   65  | E '+' E
+   66  | E '-' E
+   67  | E '*' E
+   68  | E '/' E
+   69  | E '%' E
+   70  | E '<' E
+   71  | E '>' E
+   72  | E IGUAL E
+   73  | E ME_IG E
+   74  | E MA_IG E
+   75  | E DIF E
+   76  | CDOUBLE
+   77  | CINT
+   78  | CSTRING
+   79  | TRUE
+   80  | FALSE
+   81  | '(' E ')'
+   82  | E '(' ARGS_OPT ')'
+   83  | '(' ARGS_OPT ')'
+   84  | ASM
+   85  | E ASM
+
+   86 $@6: ε
+
+   87 E: E SETA $@6 E
+
+   88 $@7: ε
+
+   89 E: E SETA '{' $@7 CMDs '}'
+   90  | E '?' E ':' E
+   91  | '[' lista_elem ']'
+   92  | '{' lista_prop '}'
+
+   93 $@8: ε
+
+   94 E: FUNCTION '(' PARAMS_OPT ')' '{' $@8 CMDs '}'
+
+   95 lista_elem: ε
+   96           | lista_elem_ne
+
+   97 lista_elem_ne: E
+   98              | lista_elem_ne ',' E
+
+   99 lista_prop: ε
+  100           | lista_prop_ne
+
+  101 lista_prop_ne: ID ':' E
+  102              | lista_prop_ne ',' ID ':' E
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '%' (37) 69
+    '(' (40) 5 6 7 8 19 81 82 83 94
+    ')' (41) 5 6 7 8 19 81 82 83 94
+    '*' (42) 67
+    '+' (43) 65
+    ',' (44) 32 34 35 39 41 43 98 102
+    '-' (45) 66
+    '.' (46) 49 51
+    '/' (47) 68
+    ':' (58) 90 101 102
+    ';' (59) 8 12 13 16 17 20 22 24 26
+    '<' (60) 70
+    '=' (61) 35 37 46 54
+    '>' (62) 71
+    '?' (63) 90
+    '[' (91) 48 50 91
+    ']' (93) 48 50 91
+    '{' (123) 9 15 19 89 92 94
+    '}' (125) 9 15 19 89 92 94
+    error (256)
+    ID (258) 19 34 35 36 37 45 46 47 49 51 101 102
+    IF (259) 5 6
+    ELSE (260) 6
+    LET (261) 22 27
+    PRINT (262)
+    FOR (263) 8
+    WHILE (264) 7
+    CDOUBLE (265) 76
+    CSTRING (266) 78
+    CINT (267) 77
+    AND (268)
+    OR (269)
+    ME_IG (270) 73
+    MA_IG (271) 74
+    DIF (272) 75
+    IGUAL (273) 72
+    MAIS_IGUAL (274) 55 56
+    MAIS_MAIS (275) 57 59 61 63
+    MENOS_IGUAL (276)
+    IFX (277)
+    FUNCTION (278) 19 94
+    RETURN (279) 16 17
+    CONST (280) 24
+    VAR (281) 26
+    ASM (282) 12 84 85
+    TRUE (283) 79
+    FALSE (284) 80
+    MENOS_MENOS (285) 58 60 62 64
+    PRE_INC (286)
+    PRE_DEC (287)
+    SETA (288) 87 89
+    UMINUS (289)
+    BLOCK_STMT (290)
+    OBJ_LITERAL (291)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (56)
+        on left: 0
+    S (57)
+        on left: 1
+        on right: 0
+    CMDs (58)
+        on left: 2 3 4
+        on right: 1 2 15 19 89 94
+    CMD (59)
+        on left: 5 6 7 8 9 10 11 12 13 15 16 17 19
+        on right: 2 4 5 6 7 8
+    $@1 (60)
+        on left: 14
+        on right: 15
+    $@2 (61)
+        on left: 18
+        on right: 19
+    expression_statement (62)
+        on left: 20
+        on right: 11
+    declaration_statement (63)
+        on left: 22 24 26
+        on right: 10
+    $@3 (64)
+        on left: 21
+        on right: 22
+    $@4 (65)
+        on left: 23
+        on right: 24
+    $@5 (66)
+        on left: 25
+        on right: 26
+    for_init (67)
+        on left: 27 28
+        on right: 8
+    E_optional (68)
+        on left: 29 30
+        on right: 8 28
+    PARAMS_OPT (69)
+        on left: 31 32 33
+        on right: 19 94
+    PARAMS_LIST (70)
+        on left: 34 35 36 37
+        on right: 31 32 34 35
+    ARGS_OPT (71)
+        on left: 38 39 40
+        on right: 82 83
+    ARGS_LIST (72)
+        on left: 41 42
+        on right: 38 39 41
+    var_list (73)
+        on left: 43 44
+        on right: 22 24 26 27 43
+    var_decl (74)
+        on left: 45 46
+        on right: 43 44
+    LVALUE (75)
+        on left: 47
+        on right: 48 49 52 55 57 58 61 62
+    LVALUEPROP (76)
+        on left: 48 49 50 51
+        on right: 53 56 59 60 63 64
+    E (77)
+        on left: 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 87 89 90 91 92 94
+        on right: 5 6 7 16 20 29 35 37 40 41 42 46 48 50 51 54 55 56 65 66 67 68 69 70 71 72 73 74 75 81 82 85 87 89 90 97 98 101 102
+    $@6 (78)
+        on left: 86
+        on right: 87
+    $@7 (79)
+        on left: 88
+        on right: 89
+    $@8 (80)
+        on left: 93
+        on right: 94
+    lista_elem (81)
+        on left: 95 96
+        on right: 91
+    lista_elem_ne (82)
+        on left: 97 98
+        on right: 96 98
+    lista_prop (83)
+        on left: 99 100
+        on right: 92
+    lista_prop_ne (84)
+        on left: 101 102
+        on right: 100 102
+
+
+State 0
+
+    0 $accept: • S $end
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    ID           [reduce using rule 3 (CMDs)]
+    IF           [reduce using rule 3 (CMDs)]
+    LET          [reduce using rule 3 (CMDs)]
+    FOR          [reduce using rule 3 (CMDs)]
+    WHILE        [reduce using rule 3 (CMDs)]
+    CDOUBLE      [reduce using rule 3 (CMDs)]
+    CSTRING      [reduce using rule 3 (CMDs)]
+    CINT         [reduce using rule 3 (CMDs)]
+    MAIS_MAIS    [reduce using rule 3 (CMDs)]
+    FUNCTION     [reduce using rule 3 (CMDs)]
+    RETURN       [reduce using rule 3 (CMDs)]
+    CONST        [reduce using rule 3 (CMDs)]
+    VAR          [reduce using rule 3 (CMDs)]
+    ASM          [reduce using rule 3 (CMDs)]
+    TRUE         [reduce using rule 3 (CMDs)]
+    FALSE        [reduce using rule 3 (CMDs)]
+    MENOS_MENOS  [reduce using rule 3 (CMDs)]
+    '['          [reduce using rule 3 (CMDs)]
+    '('          [reduce using rule 3 (CMDs)]
+    ';'          [reduce using rule 3 (CMDs)]
+    '{'          [reduce using rule 3 (CMDs)]
+    $default     reduce using rule 3 (CMDs)
+
+    S                      go to state 22
+    CMDs                   go to state 23
+    CMD                    go to state 24
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 1
+
+   47 LVALUE: ID •
+
+    $default  reduce using rule 47 (LVALUE)
+
+
+State 2
+
+    5 CMD: IF • '(' E ')' CMD
+    6    | IF • '(' E ')' CMD ELSE CMD
+
+    '('  shift, and go to state 30
+
+
+State 3
+
+   22 declaration_statement: LET • $@3 var_list ';'
+
+    $default  reduce using rule 21 ($@3)
+
+    $@3  go to state 31
+
+
+State 4
+
+    8 CMD: FOR • '(' for_init ';' E_optional ';' E_optional ')' CMD
+
+    '('  shift, and go to state 32
+
+
+State 5
+
+    7 CMD: WHILE • '(' E ')' CMD
+
+    '('  shift, and go to state 33
+
+
+State 6
+
+   76 E: CDOUBLE •
+
+    $default  reduce using rule 76 (E)
+
+
+State 7
+
+   78 E: CSTRING •
+
+    $default  reduce using rule 78 (E)
+
+
+State 8
+
+   77 E: CINT •
+
+    $default  reduce using rule 77 (E)
+
+
+State 9
+
+   57 E: MAIS_MAIS • LVALUE
+   59  | MAIS_MAIS • LVALUEPROP
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 37
+    LVALUEPROP  go to state 38
+    E           go to state 39
+
+
+State 10
+
+   19 CMD: FUNCTION • ID '(' PARAMS_OPT ')' $@2 '{' CMDs '}'
+   94 E: FUNCTION • '(' PARAMS_OPT ')' '{' $@8 CMDs '}'
+
+    ID   shift, and go to state 40
+    '('  shift, and go to state 41
+
+
+State 11
+
+   16 CMD: RETURN • E ';'
+   17    | RETURN • ';'
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 42
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 43
+
+
+State 12
+
+   24 declaration_statement: CONST • $@4 var_list ';'
+
+    $default  reduce using rule 23 ($@4)
+
+    $@4  go to state 44
+
+
+State 13
+
+   26 declaration_statement: VAR • $@5 var_list ';'
+
+    $default  reduce using rule 25 ($@5)
+
+    $@5  go to state 45
+
+
+State 14
+
+   12 CMD: ASM • ';'
+   84 E: ASM •
+
+    ';'  shift, and go to state 46
+
+    ';'       [reduce using rule 84 (E)]
+    $default  reduce using rule 84 (E)
+
+
+State 15
+
+   79 E: TRUE •
+
+    $default  reduce using rule 79 (E)
+
+
+State 16
+
+   80 E: FALSE •
+
+    $default  reduce using rule 80 (E)
+
+
+State 17
+
+   58 E: MENOS_MENOS • LVALUE
+   60  | MENOS_MENOS • LVALUEPROP
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 47
+    LVALUEPROP  go to state 48
+    E           go to state 39
+
+
+State 18
+
+   91 E: '[' • lista_elem ']'
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    $default  reduce using rule 95 (lista_elem)
+
+    LVALUE         go to state 27
+    LVALUEPROP     go to state 28
+    E              go to state 49
+    lista_elem     go to state 50
+    lista_elem_ne  go to state 51
+
+
+State 19
+
+   81 E: '(' • E ')'
+   83  | '(' • ARGS_OPT ')'
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    ARGS_OPT    go to state 52
+    ARGS_LIST   go to state 53
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 54
+
+
+State 20
+
+   13 CMD: ';' •
+
+    $default  reduce using rule 13 (CMD)
+
+
+State 21
+
+    9 CMD: '{' • '}'
+   15    | '{' • $@1 CMDs '}'
+   92 E: '{' • lista_prop '}'
+
+    ID   shift, and go to state 55
+    '}'  shift, and go to state 56
+
+    ID        [reduce using rule 14 ($@1)]
+    '}'       [reduce using rule 14 ($@1)]
+    '}'       [reduce using rule 99 (lista_prop)]
+    $default  reduce using rule 14 ($@1)
+
+    $@1            go to state 57
+    lista_prop     go to state 58
+    lista_prop_ne  go to state 59
+
+
+State 22
+
+    0 $accept: S • $end
+
+    $end  shift, and go to state 60
+
+
+State 23
+
+    1 S: CMDs •
+    2 CMDs: CMDs • CMD
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    $default  reduce using rule 1 (S)
+
+    CMD                    go to state 61
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 24
+
+    4 CMDs: CMD •
+
+    $default  reduce using rule 4 (CMDs)
+
+
+State 25
+
+   11 CMD: expression_statement •
+
+    $default  reduce using rule 11 (CMD)
+
+
+State 26
+
+   10 CMD: declaration_statement •
+
+    $default  reduce using rule 10 (CMD)
+
+
+State 27
+
+   48 LVALUEPROP: LVALUE • '[' E ']'
+   49           | LVALUE • '.' ID
+   52 E: LVALUE •
+   55  | LVALUE • MAIS_IGUAL E
+   61  | LVALUE • MAIS_MAIS
+   62  | LVALUE • MENOS_MENOS
+
+    MAIS_IGUAL   shift, and go to state 62
+    MAIS_MAIS    shift, and go to state 63
+    MENOS_MENOS  shift, and go to state 64
+    '['          shift, and go to state 65
+    '.'          shift, and go to state 66
+
+    '['       [reduce using rule 52 (E)]
+    '.'       [reduce using rule 52 (E)]
+    $default  reduce using rule 52 (E)
+
+
+State 28
+
+   53 E: LVALUEPROP •
+   56  | LVALUEPROP • MAIS_IGUAL E
+   63  | LVALUEPROP • MAIS_MAIS
+   64  | LVALUEPROP • MENOS_MENOS
+
+    MAIS_IGUAL   shift, and go to state 67
+    MAIS_MAIS    shift, and go to state 68
+    MENOS_MENOS  shift, and go to state 69
+
+    $default  reduce using rule 53 (E)
+
+
+State 29
+
+   20 expression_statement: E • ';'
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+    ';'    shift, and go to state 88
+
+
+State 30
+
+    5 CMD: IF '(' • E ')' CMD
+    6    | IF '(' • E ')' CMD ELSE CMD
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 89
+
+
+State 31
+
+   22 declaration_statement: LET $@3 • var_list ';'
+
+    ID  shift, and go to state 90
+
+    var_list  go to state 91
+    var_decl  go to state 92
+
+
+State 32
+
+    8 CMD: FOR '(' • for_init ';' E_optional ';' E_optional ')' CMD
+
+    ID           shift, and go to state 1
+    LET          shift, and go to state 93
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    $default  reduce using rule 30 (E_optional)
+
+    for_init    go to state 94
+    E_optional  go to state 95
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 96
+
+
+State 33
+
+    7 CMD: WHILE '(' • E ')' CMD
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 97
+
+
+State 34
+
+   94 E: FUNCTION • '(' PARAMS_OPT ')' '{' $@8 CMDs '}'
+
+    '('  shift, and go to state 41
+
+
+State 35
+
+   84 E: ASM •
+
+    $default  reduce using rule 84 (E)
+
+
+State 36
+
+   92 E: '{' • lista_prop '}'
+
+    ID  shift, and go to state 55
+
+    $default  reduce using rule 99 (lista_prop)
+
+    lista_prop     go to state 58
+    lista_prop_ne  go to state 59
+
+
+State 37
+
+   48 LVALUEPROP: LVALUE • '[' E ']'
+   49           | LVALUE • '.' ID
+   52 E: LVALUE •
+   55  | LVALUE • MAIS_IGUAL E
+   57  | MAIS_MAIS LVALUE •
+   61  | LVALUE • MAIS_MAIS
+   62  | LVALUE • MENOS_MENOS
+
+    MAIS_IGUAL   shift, and go to state 62
+    MAIS_MAIS    shift, and go to state 63
+    MENOS_MENOS  shift, and go to state 64
+    '['          shift, and go to state 65
+    '.'          shift, and go to state 66
+
+    ME_IG     reduce using rule 52 (E)
+    ME_IG     [reduce using rule 57 (E)]
+    MA_IG     reduce using rule 52 (E)
+    MA_IG     [reduce using rule 57 (E)]
+    DIF       reduce using rule 52 (E)
+    DIF       [reduce using rule 57 (E)]
+    IGUAL     reduce using rule 52 (E)
+    IGUAL     [reduce using rule 57 (E)]
+    ASM       reduce using rule 52 (E)
+    ASM       [reduce using rule 57 (E)]
+    SETA      reduce using rule 52 (E)
+    SETA      [reduce using rule 57 (E)]
+    '='       reduce using rule 52 (E)
+    '='       [reduce using rule 57 (E)]
+    '?'       reduce using rule 52 (E)
+    '?'       [reduce using rule 57 (E)]
+    ':'       reduce using rule 57 (E)
+    '<'       reduce using rule 52 (E)
+    '<'       [reduce using rule 57 (E)]
+    '>'       reduce using rule 52 (E)
+    '>'       [reduce using rule 57 (E)]
+    '+'       reduce using rule 52 (E)
+    '+'       [reduce using rule 57 (E)]
+    '-'       reduce using rule 52 (E)
+    '-'       [reduce using rule 57 (E)]
+    '*'       reduce using rule 52 (E)
+    '*'       [reduce using rule 57 (E)]
+    '/'       reduce using rule 52 (E)
+    '/'       [reduce using rule 57 (E)]
+    '%'       reduce using rule 52 (E)
+    '%'       [reduce using rule 57 (E)]
+    '['       [reduce using rule 52 (E)]
+    '.'       [reduce using rule 52 (E)]
+    '('       reduce using rule 52 (E)
+    '('       [reduce using rule 57 (E)]
+    ')'       reduce using rule 57 (E)
+    ';'       reduce using rule 57 (E)
+    '}'       reduce using rule 57 (E)
+    ','       reduce using rule 57 (E)
+    ']'       reduce using rule 57 (E)
+    $default  reduce using rule 52 (E)
+
+
+State 38
+
+   53 E: LVALUEPROP •
+   56  | LVALUEPROP • MAIS_IGUAL E
+   59  | MAIS_MAIS LVALUEPROP •
+   63  | LVALUEPROP • MAIS_MAIS
+   64  | LVALUEPROP • MENOS_MENOS
+
+    MAIS_IGUAL   shift, and go to state 67
+    MAIS_MAIS    shift, and go to state 68
+    MENOS_MENOS  shift, and go to state 69
+
+    ME_IG     reduce using rule 53 (E)
+    ME_IG     [reduce using rule 59 (E)]
+    MA_IG     reduce using rule 53 (E)
+    MA_IG     [reduce using rule 59 (E)]
+    DIF       reduce using rule 53 (E)
+    DIF       [reduce using rule 59 (E)]
+    IGUAL     reduce using rule 53 (E)
+    IGUAL     [reduce using rule 59 (E)]
+    ASM       reduce using rule 53 (E)
+    ASM       [reduce using rule 59 (E)]
+    SETA      reduce using rule 53 (E)
+    SETA      [reduce using rule 59 (E)]
+    '='       reduce using rule 53 (E)
+    '='       [reduce using rule 59 (E)]
+    '?'       reduce using rule 53 (E)
+    '?'       [reduce using rule 59 (E)]
+    ':'       reduce using rule 59 (E)
+    '<'       reduce using rule 53 (E)
+    '<'       [reduce using rule 59 (E)]
+    '>'       reduce using rule 53 (E)
+    '>'       [reduce using rule 59 (E)]
+    '+'       reduce using rule 53 (E)
+    '+'       [reduce using rule 59 (E)]
+    '-'       reduce using rule 53 (E)
+    '-'       [reduce using rule 59 (E)]
+    '*'       reduce using rule 53 (E)
+    '*'       [reduce using rule 59 (E)]
+    '/'       reduce using rule 53 (E)
+    '/'       [reduce using rule 59 (E)]
+    '%'       reduce using rule 53 (E)
+    '%'       [reduce using rule 59 (E)]
+    '['       reduce using rule 53 (E)
+    '['       [reduce using rule 59 (E)]
+    '.'       reduce using rule 53 (E)
+    '.'       [reduce using rule 59 (E)]
+    '('       reduce using rule 53 (E)
+    '('       [reduce using rule 59 (E)]
+    ')'       reduce using rule 59 (E)
+    ';'       reduce using rule 59 (E)
+    '}'       reduce using rule 59 (E)
+    ','       reduce using rule 59 (E)
+    ']'       reduce using rule 59 (E)
+    $default  reduce using rule 53 (E)
+
+
+State 39
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+
+State 40
+
+   19 CMD: FUNCTION ID • '(' PARAMS_OPT ')' $@2 '{' CMDs '}'
+
+    '('  shift, and go to state 98
+
+
+State 41
+
+   94 E: FUNCTION '(' • PARAMS_OPT ')' '{' $@8 CMDs '}'
+
+    ID  shift, and go to state 99
+
+    $default  reduce using rule 33 (PARAMS_OPT)
+
+    PARAMS_OPT   go to state 100
+    PARAMS_LIST  go to state 101
+
+
+State 42
+
+   17 CMD: RETURN ';' •
+
+    $default  reduce using rule 17 (CMD)
+
+
+State 43
+
+   16 CMD: RETURN E • ';'
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+    ';'    shift, and go to state 102
+
+
+State 44
+
+   24 declaration_statement: CONST $@4 • var_list ';'
+
+    ID  shift, and go to state 90
+
+    var_list  go to state 103
+    var_decl  go to state 92
+
+
+State 45
+
+   26 declaration_statement: VAR $@5 • var_list ';'
+
+    ID  shift, and go to state 90
+
+    var_list  go to state 104
+    var_decl  go to state 92
+
+
+State 46
+
+   12 CMD: ASM ';' •
+
+    $default  reduce using rule 12 (CMD)
+
+
+State 47
+
+   48 LVALUEPROP: LVALUE • '[' E ']'
+   49           | LVALUE • '.' ID
+   52 E: LVALUE •
+   55  | LVALUE • MAIS_IGUAL E
+   58  | MENOS_MENOS LVALUE •
+   61  | LVALUE • MAIS_MAIS
+   62  | LVALUE • MENOS_MENOS
+
+    MAIS_IGUAL   shift, and go to state 62
+    MAIS_MAIS    shift, and go to state 63
+    MENOS_MENOS  shift, and go to state 64
+    '['          shift, and go to state 65
+    '.'          shift, and go to state 66
+
+    ME_IG     reduce using rule 52 (E)
+    ME_IG     [reduce using rule 58 (E)]
+    MA_IG     reduce using rule 52 (E)
+    MA_IG     [reduce using rule 58 (E)]
+    DIF       reduce using rule 52 (E)
+    DIF       [reduce using rule 58 (E)]
+    IGUAL     reduce using rule 52 (E)
+    IGUAL     [reduce using rule 58 (E)]
+    ASM       reduce using rule 52 (E)
+    ASM       [reduce using rule 58 (E)]
+    SETA      reduce using rule 52 (E)
+    SETA      [reduce using rule 58 (E)]
+    '='       reduce using rule 52 (E)
+    '='       [reduce using rule 58 (E)]
+    '?'       reduce using rule 52 (E)
+    '?'       [reduce using rule 58 (E)]
+    ':'       reduce using rule 58 (E)
+    '<'       reduce using rule 52 (E)
+    '<'       [reduce using rule 58 (E)]
+    '>'       reduce using rule 52 (E)
+    '>'       [reduce using rule 58 (E)]
+    '+'       reduce using rule 52 (E)
+    '+'       [reduce using rule 58 (E)]
+    '-'       reduce using rule 52 (E)
+    '-'       [reduce using rule 58 (E)]
+    '*'       reduce using rule 52 (E)
+    '*'       [reduce using rule 58 (E)]
+    '/'       reduce using rule 52 (E)
+    '/'       [reduce using rule 58 (E)]
+    '%'       reduce using rule 52 (E)
+    '%'       [reduce using rule 58 (E)]
+    '['       [reduce using rule 52 (E)]
+    '.'       [reduce using rule 52 (E)]
+    '('       reduce using rule 52 (E)
+    '('       [reduce using rule 58 (E)]
+    ')'       reduce using rule 58 (E)
+    ';'       reduce using rule 58 (E)
+    '}'       reduce using rule 58 (E)
+    ','       reduce using rule 58 (E)
+    ']'       reduce using rule 58 (E)
+    $default  reduce using rule 52 (E)
+
+
+State 48
+
+   53 E: LVALUEPROP •
+   56  | LVALUEPROP • MAIS_IGUAL E
+   60  | MENOS_MENOS LVALUEPROP •
+   63  | LVALUEPROP • MAIS_MAIS
+   64  | LVALUEPROP • MENOS_MENOS
+
+    MAIS_IGUAL   shift, and go to state 67
+    MAIS_MAIS    shift, and go to state 68
+    MENOS_MENOS  shift, and go to state 69
+
+    ME_IG     reduce using rule 53 (E)
+    ME_IG     [reduce using rule 60 (E)]
+    MA_IG     reduce using rule 53 (E)
+    MA_IG     [reduce using rule 60 (E)]
+    DIF       reduce using rule 53 (E)
+    DIF       [reduce using rule 60 (E)]
+    IGUAL     reduce using rule 53 (E)
+    IGUAL     [reduce using rule 60 (E)]
+    ASM       reduce using rule 53 (E)
+    ASM       [reduce using rule 60 (E)]
+    SETA      reduce using rule 53 (E)
+    SETA      [reduce using rule 60 (E)]
+    '='       reduce using rule 53 (E)
+    '='       [reduce using rule 60 (E)]
+    '?'       reduce using rule 53 (E)
+    '?'       [reduce using rule 60 (E)]
+    ':'       reduce using rule 60 (E)
+    '<'       reduce using rule 53 (E)
+    '<'       [reduce using rule 60 (E)]
+    '>'       reduce using rule 53 (E)
+    '>'       [reduce using rule 60 (E)]
+    '+'       reduce using rule 53 (E)
+    '+'       [reduce using rule 60 (E)]
+    '-'       reduce using rule 53 (E)
+    '-'       [reduce using rule 60 (E)]
+    '*'       reduce using rule 53 (E)
+    '*'       [reduce using rule 60 (E)]
+    '/'       reduce using rule 53 (E)
+    '/'       [reduce using rule 60 (E)]
+    '%'       reduce using rule 53 (E)
+    '%'       [reduce using rule 60 (E)]
+    '['       reduce using rule 53 (E)
+    '['       [reduce using rule 60 (E)]
+    '.'       reduce using rule 53 (E)
+    '.'       [reduce using rule 60 (E)]
+    '('       reduce using rule 53 (E)
+    '('       [reduce using rule 60 (E)]
+    ')'       reduce using rule 60 (E)
+    ';'       reduce using rule 60 (E)
+    '}'       reduce using rule 60 (E)
+    ','       reduce using rule 60 (E)
+    ']'       reduce using rule 60 (E)
+    $default  reduce using rule 53 (E)
+
+
+State 49
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+   97 lista_elem_ne: E •
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 97 (lista_elem_ne)
+
+
+State 50
+
+   91 E: '[' lista_elem • ']'
+
+    ']'  shift, and go to state 105
+
+
+State 51
+
+   96 lista_elem: lista_elem_ne •
+   98 lista_elem_ne: lista_elem_ne • ',' E
+
+    ','  shift, and go to state 106
+
+    $default  reduce using rule 96 (lista_elem)
+
+
+State 52
+
+   83 E: '(' ARGS_OPT • ')'
+
+    ')'  shift, and go to state 107
+
+
+State 53
+
+   38 ARGS_OPT: ARGS_LIST •
+   39         | ARGS_LIST • ','
+   41 ARGS_LIST: ARGS_LIST • ',' E
+
+    ','  shift, and go to state 108
+
+    $default  reduce using rule 38 (ARGS_OPT)
+
+
+State 54
+
+   40 ARGS_OPT: E •
+   42 ARGS_LIST: E •
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   81  | '(' E • ')'
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+    ')'    shift, and go to state 109
+
+    ')'       [reduce using rule 40 (ARGS_OPT)]
+    ')'       [reduce using rule 42 (ARGS_LIST)]
+    $default  reduce using rule 42 (ARGS_LIST)
+
+
+State 55
+
+  101 lista_prop_ne: ID • ':' E
+
+    ':'  shift, and go to state 110
+
+
+State 56
+
+    9 CMD: '{' '}' •
+
+    $default  reduce using rule 9 (CMD)
+
+
+State 57
+
+   15 CMD: '{' $@1 • CMDs '}'
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    ID           [reduce using rule 3 (CMDs)]
+    IF           [reduce using rule 3 (CMDs)]
+    LET          [reduce using rule 3 (CMDs)]
+    FOR          [reduce using rule 3 (CMDs)]
+    WHILE        [reduce using rule 3 (CMDs)]
+    CDOUBLE      [reduce using rule 3 (CMDs)]
+    CSTRING      [reduce using rule 3 (CMDs)]
+    CINT         [reduce using rule 3 (CMDs)]
+    MAIS_MAIS    [reduce using rule 3 (CMDs)]
+    FUNCTION     [reduce using rule 3 (CMDs)]
+    RETURN       [reduce using rule 3 (CMDs)]
+    CONST        [reduce using rule 3 (CMDs)]
+    VAR          [reduce using rule 3 (CMDs)]
+    ASM          [reduce using rule 3 (CMDs)]
+    TRUE         [reduce using rule 3 (CMDs)]
+    FALSE        [reduce using rule 3 (CMDs)]
+    MENOS_MENOS  [reduce using rule 3 (CMDs)]
+    '['          [reduce using rule 3 (CMDs)]
+    '('          [reduce using rule 3 (CMDs)]
+    ';'          [reduce using rule 3 (CMDs)]
+    '{'          [reduce using rule 3 (CMDs)]
+    $default     reduce using rule 3 (CMDs)
+
+    CMDs                   go to state 111
+    CMD                    go to state 24
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 58
+
+   92 E: '{' lista_prop • '}'
+
+    '}'  shift, and go to state 112
+
+
+State 59
+
+  100 lista_prop: lista_prop_ne •
+  102 lista_prop_ne: lista_prop_ne • ',' ID ':' E
+
+    ','  shift, and go to state 113
+
+    $default  reduce using rule 100 (lista_prop)
+
+
+State 60
+
+    0 $accept: S $end •
+
+    $default  accept
+
+
+State 61
+
+    2 CMDs: CMDs CMD •
+
+    $default  reduce using rule 2 (CMDs)
+
+
+State 62
+
+   55 E: LVALUE MAIS_IGUAL • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 114
+
+
+State 63
+
+   61 E: LVALUE MAIS_MAIS •
+
+    $default  reduce using rule 61 (E)
+
+
+State 64
+
+   62 E: LVALUE MENOS_MENOS •
+
+    $default  reduce using rule 62 (E)
+
+
+State 65
+
+   48 LVALUEPROP: LVALUE '[' • E ']'
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 115
+
+
+State 66
+
+   49 LVALUEPROP: LVALUE '.' • ID
+
+    ID  shift, and go to state 116
+
+
+State 67
+
+   56 E: LVALUEPROP MAIS_IGUAL • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 117
+
+
+State 68
+
+   63 E: LVALUEPROP MAIS_MAIS •
+
+    $default  reduce using rule 63 (E)
+
+
+State 69
+
+   64 E: LVALUEPROP MENOS_MENOS •
+
+    $default  reduce using rule 64 (E)
+
+
+State 70
+
+   73 E: E ME_IG • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 118
+
+
+State 71
+
+   74 E: E MA_IG • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 119
+
+
+State 72
+
+   75 E: E DIF • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 120
+
+
+State 73
+
+   72 E: E IGUAL • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 121
+
+
+State 74
+
+   85 E: E ASM •
+
+    $default  reduce using rule 85 (E)
+
+
+State 75
+
+   87 E: E SETA • $@6 E
+   89  | E SETA • '{' $@7 CMDs '}'
+
+    '{'  shift, and go to state 122
+
+    '{'       [reduce using rule 86 ($@6)]
+    $default  reduce using rule 86 ($@6)
+
+    $@6  go to state 123
+
+
+State 76
+
+   54 E: E '=' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 124
+
+
+State 77
+
+   90 E: E '?' • E ':' E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 125
+
+
+State 78
+
+   70 E: E '<' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 126
+
+
+State 79
+
+   71 E: E '>' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 127
+
+
+State 80
+
+   65 E: E '+' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 128
+
+
+State 81
+
+   66 E: E '-' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 129
+
+
+State 82
+
+   67 E: E '*' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 130
+
+
+State 83
+
+   68 E: E '/' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 131
+
+
+State 84
+
+   69 E: E '%' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 132
+
+
+State 85
+
+   50 LVALUEPROP: E '[' • E ']'
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 133
+
+
+State 86
+
+   51 LVALUEPROP: E '.' • ID
+
+    ID  shift, and go to state 134
+
+
+State 87
+
+   82 E: E '(' • ARGS_OPT ')'
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    ARGS_OPT    go to state 135
+    ARGS_LIST   go to state 53
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 136
+
+
+State 88
+
+   20 expression_statement: E ';' •
+
+    $default  reduce using rule 20 (expression_statement)
+
+
+State 89
+
+    5 CMD: IF '(' E • ')' CMD
+    6    | IF '(' E • ')' CMD ELSE CMD
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+    ')'    shift, and go to state 137
+
+
+State 90
+
+   45 var_decl: ID •
+   46         | ID • '=' E
+
+    '='  shift, and go to state 138
+
+    $default  reduce using rule 45 (var_decl)
+
+
+State 91
+
+   22 declaration_statement: LET $@3 var_list • ';'
+
+    ';'  shift, and go to state 139
+
+
+State 92
+
+   43 var_list: var_decl • ',' var_list
+   44         | var_decl •
+
+    ','  shift, and go to state 140
+
+    $default  reduce using rule 44 (var_list)
+
+
+State 93
+
+   27 for_init: LET • var_list
+
+    ID  shift, and go to state 90
+
+    var_list  go to state 141
+    var_decl  go to state 92
+
+
+State 94
+
+    8 CMD: FOR '(' for_init • ';' E_optional ';' E_optional ')' CMD
+
+    ';'  shift, and go to state 142
+
+
+State 95
+
+   28 for_init: E_optional •
+
+    $default  reduce using rule 28 (for_init)
+
+
+State 96
+
+   29 E_optional: E •
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 29 (E_optional)
+
+
+State 97
+
+    7 CMD: WHILE '(' E • ')' CMD
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+    ')'    shift, and go to state 143
+
+
+State 98
+
+   19 CMD: FUNCTION ID '(' • PARAMS_OPT ')' $@2 '{' CMDs '}'
+
+    ID  shift, and go to state 99
+
+    $default  reduce using rule 33 (PARAMS_OPT)
+
+    PARAMS_OPT   go to state 144
+    PARAMS_LIST  go to state 101
+
+
+State 99
+
+   36 PARAMS_LIST: ID •
+   37            | ID • '=' E
+
+    '='  shift, and go to state 145
+
+    $default  reduce using rule 36 (PARAMS_LIST)
+
+
+State 100
+
+   94 E: FUNCTION '(' PARAMS_OPT • ')' '{' $@8 CMDs '}'
+
+    ')'  shift, and go to state 146
+
+
+State 101
+
+   31 PARAMS_OPT: PARAMS_LIST •
+   32           | PARAMS_LIST • ','
+   34 PARAMS_LIST: PARAMS_LIST • ',' ID
+   35            | PARAMS_LIST • ',' ID '=' E
+
+    ','  shift, and go to state 147
+
+    $default  reduce using rule 31 (PARAMS_OPT)
+
+
+State 102
+
+   16 CMD: RETURN E ';' •
+
+    $default  reduce using rule 16 (CMD)
+
+
+State 103
+
+   24 declaration_statement: CONST $@4 var_list • ';'
+
+    ';'  shift, and go to state 148
+
+
+State 104
+
+   26 declaration_statement: VAR $@5 var_list • ';'
+
+    ';'  shift, and go to state 149
+
+
+State 105
+
+   91 E: '[' lista_elem ']' •
+
+    $default  reduce using rule 91 (E)
+
+
+State 106
+
+   98 lista_elem_ne: lista_elem_ne ',' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 150
+
+
+State 107
+
+   83 E: '(' ARGS_OPT ')' •
+
+    $default  reduce using rule 83 (E)
+
+
+State 108
+
+   39 ARGS_OPT: ARGS_LIST ',' •
+   41 ARGS_LIST: ARGS_LIST ',' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    $default  reduce using rule 39 (ARGS_OPT)
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 151
+
+
+State 109
+
+   81 E: '(' E ')' •
+
+    $default  reduce using rule 81 (E)
+
+
+State 110
+
+  101 lista_prop_ne: ID ':' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 152
+
+
+State 111
+
+    2 CMDs: CMDs • CMD
+   15 CMD: '{' $@1 CMDs • '}'
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+    '}'          shift, and go to state 153
+
+    CMD                    go to state 61
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 112
+
+   92 E: '{' lista_prop '}' •
+
+    $default  reduce using rule 92 (E)
+
+
+State 113
+
+  102 lista_prop_ne: lista_prop_ne ',' • ID ':' E
+
+    ID  shift, and go to state 154
+
+
+State 114
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   55  | LVALUE MAIS_IGUAL E •
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 55 (E)
+
+
+State 115
+
+   48 LVALUEPROP: LVALUE '[' E • ']'
+   50           | E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+    ']'    shift, and go to state 155
+
+
+State 116
+
+   49 LVALUEPROP: LVALUE '.' ID •
+
+    $default  reduce using rule 49 (LVALUEPROP)
+
+
+State 117
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   56  | LVALUEPROP MAIS_IGUAL E •
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 56 (E)
+
+
+State 118
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   73  | E ME_IG E •
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ASM  shift, and go to state 74
+    '+'  shift, and go to state 80
+    '-'  shift, and go to state 81
+    '*'  shift, and go to state 82
+    '/'  shift, and go to state 83
+    '%'  shift, and go to state 84
+    '['  shift, and go to state 85
+    '.'  shift, and go to state 86
+    '('  shift, and go to state 87
+
+    ME_IG  error (nonassociative)
+    MA_IG  error (nonassociative)
+    '<'    error (nonassociative)
+    '>'    error (nonassociative)
+
+    $default  reduce using rule 73 (E)
+
+
+State 119
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   74  | E MA_IG E •
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ASM  shift, and go to state 74
+    '+'  shift, and go to state 80
+    '-'  shift, and go to state 81
+    '*'  shift, and go to state 82
+    '/'  shift, and go to state 83
+    '%'  shift, and go to state 84
+    '['  shift, and go to state 85
+    '.'  shift, and go to state 86
+    '('  shift, and go to state 87
+
+    ME_IG  error (nonassociative)
+    MA_IG  error (nonassociative)
+    '<'    error (nonassociative)
+    '>'    error (nonassociative)
+
+    $default  reduce using rule 74 (E)
+
+
+State 120
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   75  | E DIF E •
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    ASM    shift, and go to state 74
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 75 (E)
+
+
+State 121
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   72  | E IGUAL E •
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    ASM    shift, and go to state 74
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 72 (E)
+
+
+State 122
+
+   89 E: E SETA '{' • $@7 CMDs '}'
+
+    $default  reduce using rule 88 ($@7)
+
+    $@7  go to state 156
+
+
+State 123
+
+   87 E: E SETA $@6 • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 157
+
+
+State 124
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   54  | E '=' E •
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 54 (E)
+
+
+State 125
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+   90  | E '?' E • ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    ':'    shift, and go to state 158
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+
+State 126
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   70  | E '<' E •
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ASM  shift, and go to state 74
+    '+'  shift, and go to state 80
+    '-'  shift, and go to state 81
+    '*'  shift, and go to state 82
+    '/'  shift, and go to state 83
+    '%'  shift, and go to state 84
+    '['  shift, and go to state 85
+    '.'  shift, and go to state 86
+    '('  shift, and go to state 87
+
+    ME_IG  error (nonassociative)
+    MA_IG  error (nonassociative)
+    '<'    error (nonassociative)
+    '>'    error (nonassociative)
+
+    $default  reduce using rule 70 (E)
+
+
+State 127
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   71  | E '>' E •
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ASM  shift, and go to state 74
+    '+'  shift, and go to state 80
+    '-'  shift, and go to state 81
+    '*'  shift, and go to state 82
+    '/'  shift, and go to state 83
+    '%'  shift, and go to state 84
+    '['  shift, and go to state 85
+    '.'  shift, and go to state 86
+    '('  shift, and go to state 87
+
+    ME_IG  error (nonassociative)
+    MA_IG  error (nonassociative)
+    '<'    error (nonassociative)
+    '>'    error (nonassociative)
+
+    $default  reduce using rule 71 (E)
+
+
+State 128
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   65  | E '+' E •
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ASM  shift, and go to state 74
+    '*'  shift, and go to state 82
+    '/'  shift, and go to state 83
+    '%'  shift, and go to state 84
+    '['  shift, and go to state 85
+    '.'  shift, and go to state 86
+    '('  shift, and go to state 87
+
+    $default  reduce using rule 65 (E)
+
+
+State 129
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   66  | E '-' E •
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ASM  shift, and go to state 74
+    '*'  shift, and go to state 82
+    '/'  shift, and go to state 83
+    '%'  shift, and go to state 84
+    '['  shift, and go to state 85
+    '.'  shift, and go to state 86
+    '('  shift, and go to state 87
+
+    $default  reduce using rule 66 (E)
+
+
+State 130
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   67  | E '*' E •
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ASM  shift, and go to state 74
+    '['  shift, and go to state 85
+    '.'  shift, and go to state 86
+    '('  shift, and go to state 87
+
+    $default  reduce using rule 67 (E)
+
+
+State 131
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   68  | E '/' E •
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ASM  shift, and go to state 74
+    '['  shift, and go to state 85
+    '.'  shift, and go to state 86
+    '('  shift, and go to state 87
+
+    $default  reduce using rule 68 (E)
+
+
+State 132
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   69  | E '%' E •
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ASM  shift, and go to state 74
+    '['  shift, and go to state 85
+    '.'  shift, and go to state 86
+    '('  shift, and go to state 87
+
+    $default  reduce using rule 69 (E)
+
+
+State 133
+
+   50 LVALUEPROP: E • '[' E ']'
+   50           | E '[' E • ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+    ']'    shift, and go to state 159
+
+
+State 134
+
+   51 LVALUEPROP: E '.' ID •
+
+    $default  reduce using rule 51 (LVALUEPROP)
+
+
+State 135
+
+   82 E: E '(' ARGS_OPT • ')'
+
+    ')'  shift, and go to state 160
+
+
+State 136
+
+   40 ARGS_OPT: E •
+   42 ARGS_LIST: E •
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    ')'       reduce using rule 40 (ARGS_OPT)
+    ')'       [reduce using rule 42 (ARGS_LIST)]
+    ','       reduce using rule 42 (ARGS_LIST)
+    $default  reduce using rule 40 (ARGS_OPT)
+
+
+State 137
+
+    5 CMD: IF '(' E ')' • CMD
+    6    | IF '(' E ')' • CMD ELSE CMD
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    CMD                    go to state 161
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 138
+
+   46 var_decl: ID '=' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 162
+
+
+State 139
+
+   22 declaration_statement: LET $@3 var_list ';' •
+
+    $default  reduce using rule 22 (declaration_statement)
+
+
+State 140
+
+   43 var_list: var_decl ',' • var_list
+
+    ID  shift, and go to state 90
+
+    var_list  go to state 163
+    var_decl  go to state 92
+
+
+State 141
+
+   27 for_init: LET var_list •
+
+    $default  reduce using rule 27 (for_init)
+
+
+State 142
+
+    8 CMD: FOR '(' for_init ';' • E_optional ';' E_optional ')' CMD
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    $default  reduce using rule 30 (E_optional)
+
+    E_optional  go to state 164
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 96
+
+
+State 143
+
+    7 CMD: WHILE '(' E ')' • CMD
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    CMD                    go to state 165
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 144
+
+   19 CMD: FUNCTION ID '(' PARAMS_OPT • ')' $@2 '{' CMDs '}'
+
+    ')'  shift, and go to state 166
+
+
+State 145
+
+   37 PARAMS_LIST: ID '=' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 167
+
+
+State 146
+
+   94 E: FUNCTION '(' PARAMS_OPT ')' • '{' $@8 CMDs '}'
+
+    '{'  shift, and go to state 168
+
+
+State 147
+
+   32 PARAMS_OPT: PARAMS_LIST ',' •
+   34 PARAMS_LIST: PARAMS_LIST ',' • ID
+   35            | PARAMS_LIST ',' • ID '=' E
+
+    ID  shift, and go to state 169
+
+    $default  reduce using rule 32 (PARAMS_OPT)
+
+
+State 148
+
+   24 declaration_statement: CONST $@4 var_list ';' •
+
+    $default  reduce using rule 24 (declaration_statement)
+
+
+State 149
+
+   26 declaration_statement: VAR $@5 var_list ';' •
+
+    $default  reduce using rule 26 (declaration_statement)
+
+
+State 150
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+   98 lista_elem_ne: lista_elem_ne ',' E •
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 98 (lista_elem_ne)
+
+
+State 151
+
+   41 ARGS_LIST: ARGS_LIST ',' E •
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 41 (ARGS_LIST)
+
+
+State 152
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+  101 lista_prop_ne: ID ':' E •
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 101 (lista_prop_ne)
+
+
+State 153
+
+   15 CMD: '{' $@1 CMDs '}' •
+
+    $default  reduce using rule 15 (CMD)
+
+
+State 154
+
+  102 lista_prop_ne: lista_prop_ne ',' ID • ':' E
+
+    ':'  shift, and go to state 170
+
+
+State 155
+
+   48 LVALUEPROP: LVALUE '[' E ']' •
+
+    $default  reduce using rule 48 (LVALUEPROP)
+
+
+State 156
+
+   89 E: E SETA '{' $@7 • CMDs '}'
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    ID           [reduce using rule 3 (CMDs)]
+    IF           [reduce using rule 3 (CMDs)]
+    LET          [reduce using rule 3 (CMDs)]
+    FOR          [reduce using rule 3 (CMDs)]
+    WHILE        [reduce using rule 3 (CMDs)]
+    CDOUBLE      [reduce using rule 3 (CMDs)]
+    CSTRING      [reduce using rule 3 (CMDs)]
+    CINT         [reduce using rule 3 (CMDs)]
+    MAIS_MAIS    [reduce using rule 3 (CMDs)]
+    FUNCTION     [reduce using rule 3 (CMDs)]
+    RETURN       [reduce using rule 3 (CMDs)]
+    CONST        [reduce using rule 3 (CMDs)]
+    VAR          [reduce using rule 3 (CMDs)]
+    ASM          [reduce using rule 3 (CMDs)]
+    TRUE         [reduce using rule 3 (CMDs)]
+    FALSE        [reduce using rule 3 (CMDs)]
+    MENOS_MENOS  [reduce using rule 3 (CMDs)]
+    '['          [reduce using rule 3 (CMDs)]
+    '('          [reduce using rule 3 (CMDs)]
+    ';'          [reduce using rule 3 (CMDs)]
+    '{'          [reduce using rule 3 (CMDs)]
+    $default     reduce using rule 3 (CMDs)
+
+    CMDs                   go to state 171
+    CMD                    go to state 24
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 157
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   87  | E SETA $@6 E •
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 87 (E)
+
+
+State 158
+
+   90 E: E '?' E ':' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 172
+
+
+State 159
+
+   50 LVALUEPROP: E '[' E ']' •
+
+    $default  reduce using rule 50 (LVALUEPROP)
+
+
+State 160
+
+   82 E: E '(' ARGS_OPT ')' •
+
+    $default  reduce using rule 82 (E)
+
+
+State 161
+
+    5 CMD: IF '(' E ')' CMD •
+    6    | IF '(' E ')' CMD • ELSE CMD
+
+    ELSE  shift, and go to state 173
+
+    $default  reduce using rule 5 (CMD)
+
+
+State 162
+
+   46 var_decl: ID '=' E •
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 46 (var_decl)
+
+
+State 163
+
+   43 var_list: var_decl ',' var_list •
+
+    $default  reduce using rule 43 (var_list)
+
+
+State 164
+
+    8 CMD: FOR '(' for_init ';' E_optional • ';' E_optional ')' CMD
+
+    ';'  shift, and go to state 174
+
+
+State 165
+
+    7 CMD: WHILE '(' E ')' CMD •
+
+    $default  reduce using rule 7 (CMD)
+
+
+State 166
+
+   19 CMD: FUNCTION ID '(' PARAMS_OPT ')' • $@2 '{' CMDs '}'
+
+    $default  reduce using rule 18 ($@2)
+
+    $@2  go to state 175
+
+
+State 167
+
+   37 PARAMS_LIST: ID '=' E •
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 37 (PARAMS_LIST)
+
+
+State 168
+
+   94 E: FUNCTION '(' PARAMS_OPT ')' '{' • $@8 CMDs '}'
+
+    $default  reduce using rule 93 ($@8)
+
+    $@8  go to state 176
+
+
+State 169
+
+   34 PARAMS_LIST: PARAMS_LIST ',' ID •
+   35            | PARAMS_LIST ',' ID • '=' E
+
+    '='  shift, and go to state 177
+
+    $default  reduce using rule 34 (PARAMS_LIST)
+
+
+State 170
+
+  102 lista_prop_ne: lista_prop_ne ',' ID ':' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 178
+
+
+State 171
+
+    2 CMDs: CMDs • CMD
+   89 E: E SETA '{' $@7 CMDs • '}'
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+    '}'          shift, and go to state 179
+
+    CMD                    go to state 61
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 172
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+   90  | E '?' E ':' E •
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 90 (E)
+
+
+State 173
+
+    6 CMD: IF '(' E ')' CMD ELSE • CMD
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    CMD                    go to state 180
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 174
+
+    8 CMD: FOR '(' for_init ';' E_optional ';' • E_optional ')' CMD
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    $default  reduce using rule 30 (E_optional)
+
+    E_optional  go to state 181
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 96
+
+
+State 175
+
+   19 CMD: FUNCTION ID '(' PARAMS_OPT ')' $@2 • '{' CMDs '}'
+
+    '{'  shift, and go to state 182
+
+
+State 176
+
+   94 E: FUNCTION '(' PARAMS_OPT ')' '{' $@8 • CMDs '}'
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    ID           [reduce using rule 3 (CMDs)]
+    IF           [reduce using rule 3 (CMDs)]
+    LET          [reduce using rule 3 (CMDs)]
+    FOR          [reduce using rule 3 (CMDs)]
+    WHILE        [reduce using rule 3 (CMDs)]
+    CDOUBLE      [reduce using rule 3 (CMDs)]
+    CSTRING      [reduce using rule 3 (CMDs)]
+    CINT         [reduce using rule 3 (CMDs)]
+    MAIS_MAIS    [reduce using rule 3 (CMDs)]
+    FUNCTION     [reduce using rule 3 (CMDs)]
+    RETURN       [reduce using rule 3 (CMDs)]
+    CONST        [reduce using rule 3 (CMDs)]
+    VAR          [reduce using rule 3 (CMDs)]
+    ASM          [reduce using rule 3 (CMDs)]
+    TRUE         [reduce using rule 3 (CMDs)]
+    FALSE        [reduce using rule 3 (CMDs)]
+    MENOS_MENOS  [reduce using rule 3 (CMDs)]
+    '['          [reduce using rule 3 (CMDs)]
+    '('          [reduce using rule 3 (CMDs)]
+    ';'          [reduce using rule 3 (CMDs)]
+    '{'          [reduce using rule 3 (CMDs)]
+    $default     reduce using rule 3 (CMDs)
+
+    CMDs                   go to state 183
+    CMD                    go to state 24
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 177
+
+   35 PARAMS_LIST: PARAMS_LIST ',' ID '=' • E
+
+    ID           shift, and go to state 1
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 34
+    ASM          shift, and go to state 35
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    '{'          shift, and go to state 36
+
+    LVALUE      go to state 27
+    LVALUEPROP  go to state 28
+    E           go to state 184
+
+
+State 178
+
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+  102 lista_prop_ne: lista_prop_ne ',' ID ':' E •
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 102 (lista_prop_ne)
+
+
+State 179
+
+   89 E: E SETA '{' $@7 CMDs '}' •
+
+    $default  reduce using rule 89 (E)
+
+
+State 180
+
+    6 CMD: IF '(' E ')' CMD ELSE CMD •
+
+    $default  reduce using rule 6 (CMD)
+
+
+State 181
+
+    8 CMD: FOR '(' for_init ';' E_optional ';' E_optional • ')' CMD
+
+    ')'  shift, and go to state 185
+
+
+State 182
+
+   19 CMD: FUNCTION ID '(' PARAMS_OPT ')' $@2 '{' • CMDs '}'
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    ID           [reduce using rule 3 (CMDs)]
+    IF           [reduce using rule 3 (CMDs)]
+    LET          [reduce using rule 3 (CMDs)]
+    FOR          [reduce using rule 3 (CMDs)]
+    WHILE        [reduce using rule 3 (CMDs)]
+    CDOUBLE      [reduce using rule 3 (CMDs)]
+    CSTRING      [reduce using rule 3 (CMDs)]
+    CINT         [reduce using rule 3 (CMDs)]
+    MAIS_MAIS    [reduce using rule 3 (CMDs)]
+    FUNCTION     [reduce using rule 3 (CMDs)]
+    RETURN       [reduce using rule 3 (CMDs)]
+    CONST        [reduce using rule 3 (CMDs)]
+    VAR          [reduce using rule 3 (CMDs)]
+    ASM          [reduce using rule 3 (CMDs)]
+    TRUE         [reduce using rule 3 (CMDs)]
+    FALSE        [reduce using rule 3 (CMDs)]
+    MENOS_MENOS  [reduce using rule 3 (CMDs)]
+    '['          [reduce using rule 3 (CMDs)]
+    '('          [reduce using rule 3 (CMDs)]
+    ';'          [reduce using rule 3 (CMDs)]
+    '{'          [reduce using rule 3 (CMDs)]
+    $default     reduce using rule 3 (CMDs)
+
+    CMDs                   go to state 186
+    CMD                    go to state 24
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 183
+
+    2 CMDs: CMDs • CMD
+   94 E: FUNCTION '(' PARAMS_OPT ')' '{' $@8 CMDs • '}'
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+    '}'          shift, and go to state 187
+
+    CMD                    go to state 61
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 184
+
+   35 PARAMS_LIST: PARAMS_LIST ',' ID '=' E •
+   50 LVALUEPROP: E • '[' E ']'
+   51           | E • '.' ID
+   54 E: E • '=' E
+   65  | E • '+' E
+   66  | E • '-' E
+   67  | E • '*' E
+   68  | E • '/' E
+   69  | E • '%' E
+   70  | E • '<' E
+   71  | E • '>' E
+   72  | E • IGUAL E
+   73  | E • ME_IG E
+   74  | E • MA_IG E
+   75  | E • DIF E
+   82  | E • '(' ARGS_OPT ')'
+   85  | E • ASM
+   87  | E • SETA $@6 E
+   89  | E • SETA '{' $@7 CMDs '}'
+   90  | E • '?' E ':' E
+
+    ME_IG  shift, and go to state 70
+    MA_IG  shift, and go to state 71
+    DIF    shift, and go to state 72
+    IGUAL  shift, and go to state 73
+    ASM    shift, and go to state 74
+    SETA   shift, and go to state 75
+    '='    shift, and go to state 76
+    '?'    shift, and go to state 77
+    '<'    shift, and go to state 78
+    '>'    shift, and go to state 79
+    '+'    shift, and go to state 80
+    '-'    shift, and go to state 81
+    '*'    shift, and go to state 82
+    '/'    shift, and go to state 83
+    '%'    shift, and go to state 84
+    '['    shift, and go to state 85
+    '.'    shift, and go to state 86
+    '('    shift, and go to state 87
+
+    $default  reduce using rule 35 (PARAMS_LIST)
+
+
+State 185
+
+    8 CMD: FOR '(' for_init ';' E_optional ';' E_optional ')' • CMD
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+
+    CMD                    go to state 188
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 186
+
+    2 CMDs: CMDs • CMD
+   19 CMD: FUNCTION ID '(' PARAMS_OPT ')' $@2 '{' CMDs • '}'
+
+    ID           shift, and go to state 1
+    IF           shift, and go to state 2
+    LET          shift, and go to state 3
+    FOR          shift, and go to state 4
+    WHILE        shift, and go to state 5
+    CDOUBLE      shift, and go to state 6
+    CSTRING      shift, and go to state 7
+    CINT         shift, and go to state 8
+    MAIS_MAIS    shift, and go to state 9
+    FUNCTION     shift, and go to state 10
+    RETURN       shift, and go to state 11
+    CONST        shift, and go to state 12
+    VAR          shift, and go to state 13
+    ASM          shift, and go to state 14
+    TRUE         shift, and go to state 15
+    FALSE        shift, and go to state 16
+    MENOS_MENOS  shift, and go to state 17
+    '['          shift, and go to state 18
+    '('          shift, and go to state 19
+    ';'          shift, and go to state 20
+    '{'          shift, and go to state 21
+    '}'          shift, and go to state 189
+
+    CMD                    go to state 61
+    expression_statement   go to state 25
+    declaration_statement  go to state 26
+    LVALUE                 go to state 27
+    LVALUEPROP             go to state 28
+    E                      go to state 29
+
+
+State 187
+
+   94 E: FUNCTION '(' PARAMS_OPT ')' '{' $@8 CMDs '}' •
+
+    $default  reduce using rule 94 (E)
+
+
+State 188
+
+    8 CMD: FOR '(' for_init ';' E_optional ';' E_optional ')' CMD •
+
+    $default  reduce using rule 8 (CMD)
+
+
+State 189
+
+   19 CMD: FUNCTION ID '(' PARAMS_OPT ')' $@2 '{' CMDs '}' •
+
+    $default  reduce using rule 19 (CMD)

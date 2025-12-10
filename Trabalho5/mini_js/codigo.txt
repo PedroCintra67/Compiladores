@@ -1,0 +1,94 @@
+Starting parse
+Entering state 0
+Stack now 0
+Reading a token
+TOKEN: 261 (let)
+Next token is token LET ()
+Shifting token LET ()
+Entering state 3
+Stack now 0 3
+Reducing stack by rule 20 (line 342):
+-> $$ = nterm $@2 ()
+Entering state 36
+Stack now 0 3 36
+Reading a token
+TOKEN: 258 (a)
+Next token is token ID ()
+Shifting token ID ()
+Entering state 92
+Stack now 0 3 36 92
+Reading a token
+MATCH DOT: ,
+TOKEN: 44 (,)
+Next token is token ',' ()
+Reducing stack by rule 34 (line 358):
+   $1 = token ID ()
+-> $$ = nterm var_decl ()
+Entering state 94
+Stack now 0 3 36 94
+Next token is token ',' ()
+Shifting token ',' ()
+Entering state 141
+Stack now 0 3 36 94 141
+Reading a token
+TOKEN: 258 (c)
+Next token is token ID ()
+Shifting token ID ()
+Entering state 92
+Stack now 0 3 36 94 141 92
+Reading a token
+MATCH DOT: ;
+TOKEN: 59 (;)
+Next token is token ';' ()
+Reducing stack by rule 34 (line 358):
+   $1 = token ID ()
+-> $$ = nterm var_decl ()
+Entering state 94
+Stack now 0 3 36 94 141 94
+Next token is token ';' ()
+Reducing stack by rule 33 (line 356):
+   $1 = nterm var_decl ()
+-> $$ = nterm var_list ()
+Entering state 162
+Stack now 0 3 36 94 141 162
+Reducing stack by rule 32 (line 356):
+   $1 = nterm var_decl ()
+   $2 = token ',' ()
+   $3 = nterm var_list ()
+-> $$ = nterm var_list ()
+Entering state 93
+Stack now 0 3 36 93
+Next token is token ';' ()
+Shifting token ';' ()
+Entering state 140
+Stack now 0 3 36 93 140
+Reducing stack by rule 21 (line 342):
+   $1 = token LET ()
+   $2 = nterm $@2 ()
+   $3 = nterm var_list ()
+   $4 = token ';' ()
+-> $$ = nterm declaration_statement ()
+Entering state 28
+Stack now 0 28
+Reducing stack by rule 10 (line 252):
+   $1 = nterm declaration_statement ()
+-> $$ = nterm CMD ()
+Entering state 26
+Stack now 0 26
+Reducing stack by rule 4 (line 227):
+   $1 = nterm CMD ()
+-> $$ = nterm CMDs ()
+Entering state 25
+Stack now 0 25
+Reading a token
+MATCH DOT: 
+TOKEN: 13 ()
+Next token is token "invalid token" ()
+Reducing stack by rule 1 (line 213):
+   $1 = nterm CMDs ()
+a & c & . 
+-> $$ = nterm S ()
+Entering state 24
+Stack now 0 24
+Next token is token "invalid token" ()
+Erro de sintaxe na linha 1, coluna 11 perto de ''
